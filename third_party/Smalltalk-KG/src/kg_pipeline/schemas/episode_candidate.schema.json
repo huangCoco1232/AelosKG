@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/episode-candidate.json",
+  "title": "EpisodeCandidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "episode_id",
+    "person_id",
+    "topic",
+    "qualifiers",
+    "provenance",
+    "valid_from",
+    "valid_to"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "pattern": "^e-[A-Za-z0-9\\-]+$",
+      "description": "Lokale Episoden-ID, z.B. e-2fc0915d82bc"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^p-[A-Za-z0-9\\-]+$",
+      "description": "Pseudonyme ID (lokal, kein Klarname)"
+    },
+
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Normierter Topic-Name, z.B. weather, activity, hobby ..."
+        },
+        "place_qid": {
+          "type": "string",
+          "pattern": "^Q[0-9]+$",
+          "description": "Wikidata-ID des Ortes (falls bekannt), z.B. Q1799"
+        },
+        "season": {
+          "type": "string",
+          "enum": ["spring", "summer", "autumn", "winter"],
+          "description": "Jahreszeit, falls relevant"
+        }
+      }
+    },
+
+    "qualifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "confidence"],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Stärke / Intensität (1–5)"
+        },
+        "trend": {
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 2,
+          "description": "Tendenz: negativ (-2/-1), stabil (0), positiv (1/2)"
+        },
+        "duration": {
+          "type": "string",
+          "description": "Freitext oder Kurzformat, z.B. '30m', '2h', 'seit ein paar Tagen'"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Vertrauen in diese Episode (0.0–1.0)"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Kurze Zusatznotiz (optional)"
+        },
+
+        "time_of_day": {
+          "type": "string",
+          "enum": ["morning", "afternoon", "evening", "night"],
+          "description": "Tageszeit, in der sich der Zustand bezieht"
+        },
+        "mood": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Stimmung 1=sehr schlecht ... 5=sehr gut"
+        },
+        "energy": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Energie/Antrieb 1=sehr niedrig ... 5=sehr hoch"
+        },
+        "pain_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Schmerzskala 0=kein Schmerz ... 10=stärkster vorstellbarer Schmerz"
+        }
+      }
+    },
+
+    "valid_from": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Beginn der Gültigkeit (ISO-8601, z.B. 2025-11-22T10:00:00Z)"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Ende der Gültigkeit (kann = valid_from sein)"
+    },
+
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "turn_id",
+        "timestamp",
+        "model_version",
+        "prompt_id",
+        "lang"
+      ],
+      "properties": {
+        "turn_id": {
+          "type": "string",
+          "description": "ID des Dialog-Turns, z.B. t-001"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Zeitpunkt der Extraktion (ISO-8601)"
+        },
+        "model_version": {
+          "type": "string",
+          "description": "z.B. 'ie-0.1'"
+        },
+        "prompt_id": {
+          "type": "string",
+          "description": "ID des verwendeten Prompts"
+        },
+        "lang": {
+          "type": "string",
+          "description": "Sprachcode, z.B. 'de' oder 'en'"
+        },
+        "gist": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Short, abstract one-sentence summary of the user utterance."
+        }
+      }
+    },
+
+    "related_persons": {
+      "type": "array",
+      "description": "Optionale Informationen über erwähnte Personen (z.B. Enkelin, Partner, Freunde).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["grandchild", "child", "partner", "sibling", "friend", "other"],
+            "description": "Rolle der Person relativ zur Zielperson."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Name oder Rufname, falls im Turn erwähnt."
+          },
+          "age_group": {
+            "type": "string",
+            "enum": ["child", "teen", "adult", "older-adult", "unknown"],
+            "description": "Altersgruppe, wenn aus dem Turn ableitbar."
+          },
+          "interests": {
+            "type": "array",
+            "description": "Interessens-Schlagworte, die dieser Person zugeordnet werden.",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        }
+      }
+    },
+    "stable_facts": {
+      "type": "array",
+      "description": "Optionale stabile Fakten (Präferenzen, Gewohnheiten, Fähigkeiten, wiederholte Aussagen).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fact_type", "label"],
+        "properties": {
+          "fact_type": {
+            "type": "string",
+            "description": "Art des Fakts, z.B. 'preference', 'habit', 'ability', 'health_note'."
+          },
+          "category": {
+            "type": "string",
+            "description": "Grober Themenbereich, z.B. 'food-drink', 'hobby', 'sleep'."
+          },
+          "label": {
+            "type": "string",
+            "description": "Worauf sich der Fakt bezieht, z.B. 'tea', 'coffee', 'card games'."
+          },
+          "value": {
+            "type": "string",
+            "description": "Wert, z.B. 'like', 'dislike', 'often', 'sometimes', 'cannot'."
+          },
+          "certainty": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Konfidenz des Extraktors für diesen Fakt (0.0–1.0, optional)."
+          }
+        }
+      }
+    }
+  }
+}
+  

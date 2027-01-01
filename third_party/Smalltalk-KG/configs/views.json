@@ -1,0 +1,10 @@
+{
+  "window_days": 14,
+  "trend_last_n": 3,
+  "top_k": 5,
+  "tau_days": 21,
+  "w_level": 1.0,
+  "w_trend": 0.5,
+  "w_conf": 0.2,
+  "min_support": 1
+}

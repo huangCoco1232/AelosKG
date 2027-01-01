@@ -1,0 +1,86 @@
+@prefix ex:  <https://example.org/kg#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:EpisodeShape a sh:NodeShape ;
+  sh:targetClass ex:Episode ;
+
+  # Pflichtfelder
+  sh:property [ sh:path ex:episodeId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:validFrom ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:validTo   ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+
+  # Qualifier
+  sh:property [ sh:path ex:level ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 5 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:trend ; sh:datatype xsd:integer ; sh:in ( -1 0 1 ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ex:confidence ; sh:datatype xsd:decimal ; sh:minInclusive 0.0 ; sh:maxInclusive 1.0 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+
+  # Optional: season – erlaubt untypisiert ODER xsd:string
+  sh:property [
+    sh:path ex:season ;
+    sh:minCount 0 ; sh:maxCount 1 ;
+    sh:or (
+      [ sh:in ( "spring" "summer" "autumn" "winter" ) ]
+      [ sh:datatype xsd:string ;
+        sh:in ( "spring"^^xsd:string "summer"^^xsd:string "autumn"^^xsd:string "winter"^^xsd:string )
+      ]
+    )
+  ] .
+
+# (Optional) Place-Qualität absichern 
+ex:PlaceIriShape a sh:NodeShape ;
+  sh:targetClass ex:Episode ;
+  sh:property [
+    sh:path ex:place ;
+    sh:minCount 0 ; sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^http://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$"
+  ] .
+########################################################
+# NEU: Statisches Personenprofil (Onboarding / Langzeit)
+########################################################
+
+ex:PersonShape a sh:NodeShape ;
+  sh:targetClass ex:Person ;
+
+  # Geburtsdatum (optional)
+  sh:property [
+    sh:path ex:birthDate ;
+    sh:datatype xsd:date ;
+    sh:minCount 0 ; sh:maxCount 1
+  ] ;
+
+  # Heimatort (Wikidata-IRI, optional)
+  sh:property [
+    sh:path ex:homePlace ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 0 ; sh:maxCount 1
+  ] ;
+
+  # Beruf / frühere Tätigkeit (einfach als String)
+  sh:property [
+    sh:path ex:worksAs ;
+    sh:datatype xsd:string ;
+    sh:minCount 0 ; sh:maxCount 1
+  ] ;
+
+  # Wohnsituation (z.B. "alone", "with_partner", "care_home")
+  sh:property [
+    sh:path ex:livingSituation ;
+    sh:datatype xsd:string ;
+    sh:minCount 0 ; sh:maxCount 1
+  ] ;
+
+  # Haustier (bool)
+  sh:property [
+    sh:path ex:hasPet ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 0 ; sh:maxCount 1
+  ] ;
+
+  # Lieblingsjahreszeit (String)
+  sh:property [
+    sh:path ex:favoriteSeason ;
+    sh:datatype xsd:string ;
+    sh:minCount 0 ; sh:maxCount 1
+  ] .

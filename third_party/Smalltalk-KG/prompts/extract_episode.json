@@ -1,0 +1,10 @@
+{
+  "prompt_id": "extract_episode_v1",
+  "instructions": [
+    "Output exactly one JSON object conforming to EpisodeCandidate schema.",
+    "Do not include any extra text or comments.",
+    "If place is unclear, use place_qid='Q0'.",
+    "Set valid_from and valid_to to the Turn timestamp (point event).",
+    "Set trend only if clear; otherwise 0."
+  ]
+}

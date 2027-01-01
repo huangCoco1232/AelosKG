@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+__pycache__/
+*.pyc
+.env*
+logs/
+*.db
+*.sqlite*
+*.wav
+*.bak
+memory/data/
+*.ndjson
+*.jsonl

@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "kg": "urn:kg:",
+    "ex": "https://example.org/kg#",
+    "wd": "http://www.wikidata.org/entity/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "time": "http://www.w3.org/2006/time#",
+
+    "Person": "ex:Person",
+    "Episode": "ex:Episode",
+    "Topic": "ex:Topic",
+
+    "hasEpisode": "ex:hasEpisode",
+    "aboutTopic": "ex:aboutTopic",
+    "place": { "@id": "ex:place", "@type": "@id" },
+    "season": "ex:season",
+    "level": "ex:level",
+    "trend": "ex:trend",
+    "duration": "ex:duration",
+    "confidence": "ex:confidence",
+    "validFrom": { "@id": "ex:validFrom", "@type": "http://www.w3.org/2001/XMLSchema#dateTime" },
+    "validTo":   { "@id": "ex:validTo",   "@type": "http://www.w3.org/2001/XMLSchema#dateTime" },
+    "episodeId": "ex:episodeId",
+
+    "generatedAtTime": { "@id": "prov:generatedAtTime", "@type": "http://www.w3.org/2001/XMLSchema#dateTime" },
+    "wasDerivedFrom": { "@id": "prov:wasDerivedFrom", "@type": "@id" }
+  }
+}
